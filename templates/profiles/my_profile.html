@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ profile.full_name }}</h3>
+{% if profile.photo %}
+  <img src="{{ profile.photo.url }}" width="160" class="rounded mb-3">
+{% endif %}
+<p>
+  Status:
+  {% if profile.is_approved %}
+    <span class="badge bg-success">Approved</span>
+  {% else %}
+    <span class="badge bg-warning text-dark">Approval pending</span>
+  {% endif %}
+</p>
+<p>
+  Umar: {{ profile.age }}<br>
+  Shehar: {{ profile.city }}<br>
+  Taleem: {{ profile.education }}<br>
+  Profession: {{ profile.profession }}
+</p>
+<a class="btn btn-outline-primary" href="{% url 'create_profile' %}">Profile edit karein</a>
+{% endblock %}

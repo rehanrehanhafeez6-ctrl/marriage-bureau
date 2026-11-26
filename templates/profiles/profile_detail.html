@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    {% if profile.photo %}
+      <img src="{{ profile.photo.url }}" class="img-fluid rounded mb-3">
+    {% endif %}
+  </div>
+  <div class="col-md-8">
+    <h3>{{ profile.full_name }}</h3>
+    <p>
+      Umar: {{ profile.age }}<br>
+      Shehar: {{ profile.city }}<br>
+      Taleem: {{ profile.education }}<br>
+      Profession: {{ profile.profession }}
+    </p>
+    <p>{{ profile.about }}</p>
+
+    {% if score is not None %}
+      <div class="progress mb-3" style="height: 24px;">
+        <div class="progress-bar" style="width: {{ score }}%;">{{ score }}% match</div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Rishte Talash Karein</h3>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-3">
+    <input name="city" class="form-control" placeholder="Shehar" value="{{ request.GET.city }}">
+  </div>
+  <div class="col-md-3">
+    <input name="education" class="form-control" placeholder="Taleem"
+           value="{{ request.GET.education }}">
+  </div>
+  <div class="col-md-2">
+    <input name="min_age" type="number" class="form-control" placeholder="Min umar"
+           value="{{ request.GET.min_age }}">
+  </div>
+  <div class="col-md-2">
+    <input name="max_age" type="number" class="form-control" placeholder="Max umar"
+           value="{{ request.GET.max_age }}">
+  </div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Search</button></div>
+</form>
+
+<div class="row">
+  {% for p, score in results %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5>{{ p.full_name }}</h5>
+        <p>{{ p.age }} saal | {{ p.city }}<br>{{ p.education }} | {{ p.profession }}</p>
+        <span class="badge bg-info text-dark">Match {{ score }}%</span>
+        <a href="{% url 'profile_detail' p.pk %}"
+           class="btn btn-sm btn-outline-primary float-end">Detail</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>Koi profile nahi mili.</p>
+  {% endfor %}
+</div>
+{% endblock %}
