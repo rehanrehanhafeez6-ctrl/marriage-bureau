@@ -6,7 +6,7 @@ from django.contrib.auth.decorators import login_required
 from .models import Profile
 from .forms import ProfileForm
 from .matching import match_score
-
+from interests.models import Interest
 
 def home(request):
     count = Profile.objects.filter(is_approved=True).count()
@@ -76,7 +76,15 @@ def profile_detail(request, pk):
         raise Http404
 
     score = None
+    already_sent = False
     if me and not is_owner:
         score = match_score(me, profile)
+        already_sent = Interest.objects.filter(sender=me, receiver=profile).exists()
 
-    return render(request, 'profiles/profile_detail.html', {'profile': profile, 'score': score})
+    context = {
+        'profile': profile,
+        'score': score,
+        'already_sent': already_sent,
+        'can_send': bool(me and me.is_approved and not is_owner),
+    }
+    return render(request, 'profiles/profile_detail.html', context)

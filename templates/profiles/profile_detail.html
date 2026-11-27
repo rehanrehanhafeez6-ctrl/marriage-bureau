@@ -21,6 +21,17 @@
         <div class="progress-bar" style="width: {{ score }}%;">{{ score }}% match</div>
       </div>
     {% endif %}
+
+    {% if can_send %}
+      {% if already_sent %}
+        <p class="text-muted">Interest pehle bheja ja chuka hai.</p>
+      {% else %}
+        <form method="post" action="{% url 'send_interest' profile.pk %}">
+          {% csrf_token %}
+          <button class="btn btn-danger">Interest bhejein</button>
+        </form>
+      {% endif %}
+    {% endif %}
   </div>
 </div>
 {% endblock %}
