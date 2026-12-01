@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Analytics Dashboard</h3>
+<div class="row text-center mb-4">
+  <div class="col"><div class="card p-3"><h2>{{ total }}</h2>Total profiles</div></div>
+  <div class="col"><div class="card p-3"><h2>{{ approved }}</h2>Approved</div></div>
+  <div class="col"><div class="card p-3"><h2>{{ interests_total }}</h2>Interests</div></div>
+</div>
+
+<div class="row">
+  <div class="col-md-6"><canvas id="cityChart"></canvas></div>
+  <div class="col-md-6"><canvas id="statusChart"></canvas></div>
+  <div class="col-md-6 mt-4"><canvas id="ageChart"></canvas></div>
+</div>
+
+{{ city_labels|json_script:"city-labels" }}
+{{ city_data|json_script:"city-data" }}
+{{ status_labels|json_script:"status-labels" }}
+{{ status_data|json_script:"status-data" }}
+{{ age_labels|json_script:"age-labels" }}
+{{ age_data|json_script:"age-data" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+function load(id) { return JSON.parse(document.getElementById(id).textContent); }
+
+new Chart(document.getElementById('cityChart'), {
+  type: 'bar',
+  data: { labels: load('city-labels'),
+          datasets: [{ label: 'Profiles by city', data: load('city-data') }] }
+});
+new Chart(document.getElementById('statusChart'), {
+  type: 'doughnut',
+  data: { labels: load('status-labels'),
+          datasets: [{ label: 'Interests', data: load('status-data') }] }
+});
+new Chart(document.getElementById('ageChart'), {
+  type: 'bar',
+  data: { labels: load('age-labels'),
+          datasets: [{ label: 'Age groups', data: load('age-data') }] }
+});
+</script>
+{% endblock %}

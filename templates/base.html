@@ -14,6 +14,9 @@
     <div class="ms-auto d-flex gap-2 align-items-center">
       {% if user.is_authenticated %}
         <span class="text-white">Salam, {{ user.username }}</span>
+                {% if user.is_staff %}
+          <a class="btn btn-warning btn-sm" href="{% url 'analytics' %}">Dashboard</a>
+        {% endif %}
         <a class="btn btn-outline-light btn-sm" href="{% url 'profile_list' %}">Search</a>
         <a class="btn btn-outline-light btn-sm" href="{% url 'inbox' %}">Interests</a>
         <a class="btn btn-outline-light btn-sm" href="{% url 'my_profile' %}">My Profile</a>
