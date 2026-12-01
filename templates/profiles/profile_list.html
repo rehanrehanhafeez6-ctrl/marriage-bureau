@@ -24,10 +24,16 @@
   {% for p, score in results %}
   <div class="col-md-4 mb-3">
     <div class="card h-100">
-      <div class="card-body">
-        <h5>{{ p.full_name }}</h5>
-        <p>{{ p.age }} saal | {{ p.city }}<br>{{ p.education }} | {{ p.profession }}</p>
-        <span class="badge bg-info text-dark">Match {{ score }}%</span>
+           <div class="card-body">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <div class="avatar">{{ p.full_name|slice:":1"|upper }}</div>
+          <div>
+            <h5 class="mb-0">{{ p.full_name }}</h5>
+            <small class="text-muted">{{ p.age }} saal | {{ p.city }}</small>
+          </div>
+        </div>
+        <p class="mb-2">{{ p.education }} | {{ p.profession }}</p>
+        <span class="match-badge">Match {{ score }}%</span>
         <a href="{% url 'profile_detail' p.pk %}"
            class="btn btn-sm btn-outline-primary float-end">Detail</a>
       </div>
